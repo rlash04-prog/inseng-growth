@@ -429,10 +429,12 @@ ul,ol{padding:0;list-style:none}
 .contact-panel::before{
   content:"";position:absolute;right:-70px;bottom:-90px;width:280px;height:280px;
   border:1px solid rgba(244,241,233,.14);border-radius:50%;
+  pointer-events:none;
 }
 .contact-panel::after{
   content:"";position:absolute;right:6px;bottom:-30px;width:150px;height:150px;
   border:1px solid rgba(244,241,233,.1);border-radius:50%;
+  pointer-events:none;
 }
 .contact-inner{position:relative;display:grid;gap:30px}
 .contact .eyebrow{color:#C9BC96}
@@ -578,6 +580,103 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   line-height:0;
 }
 .stage-solo img{width:100%;height:auto;display:block}
+
+/* ── 이메일 문의 모달 ───────────────────────────────────────── */
+.mail-modal{
+  position:fixed;inset:0;z-index:120;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(14px,4vw,28px);
+  padding-bottom:calc(clamp(14px,4vw,28px) + env(safe-area-inset-bottom));
+  background:rgba(14,43,56,.58);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.mail-modal[hidden]{display:none}
+.mail-modal-dialog{
+  position:relative;width:100%;max-width:430px;margin:auto;
+  max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);
+  overflow-y:auto;
+  padding:clamp(24px,5.5vw,30px) clamp(18px,5vw,28px) clamp(14px,4vw,18px);
+  border-radius:22px;
+  background:var(--paper);
+  border:1px solid rgba(181,159,99,.45);
+  box-shadow:0 30px 70px -24px rgba(6,24,32,.65),var(--shadow-m);
+  animation:mail-modal-pop .22s cubic-bezier(.2,.7,.3,1);
+  text-align:center;
+}
+@keyframes mail-modal-pop{
+  from{opacity:0;transform:translateY(10px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+.mail-modal-x{
+  position:absolute;top:10px;right:10px;z-index:1;
+  width:44px;height:44px;display:grid;place-items:center;
+  border:0;border-radius:50%;background:transparent;color:var(--muted);
+  cursor:pointer;transition:background-color .18s,color .18s;
+  -webkit-tap-highlight-color:transparent;
+}
+.mail-modal-x:hover{background:var(--teal-soft);color:var(--teal-deep)}
+.mail-modal-x svg{width:20px;height:20px}
+.mail-modal-title{
+  font-family:var(--font-serif);font-weight:700;
+  font-size:clamp(1.25rem,5vw,1.5rem);line-height:1.35;letter-spacing:-.02em;
+  color:var(--teal-deep);padding-inline:30px;
+}
+.mail-modal-title::after{
+  content:"";display:block;width:34px;height:2px;margin:10px auto 0;
+  border-radius:2px;background:var(--gold);opacity:.7;
+}
+.mail-modal-desc{
+  margin:12px auto 0;max-width:34ch;
+  font-size:.88rem;line-height:1.75;color:var(--muted);
+}
+.mail-modal-address{
+  margin:16px 0;padding:15px 12px;border-radius:14px;
+  background:var(--gold-soft);border:1px solid #EAE1C9;
+  color:var(--teal-deep);font-weight:800;line-height:1.3;letter-spacing:.005em;
+  font-size:clamp(1.06rem,4.4vw,1.28rem);
+  overflow-wrap:anywhere;-webkit-user-select:all;user-select:all;
+}
+.mail-modal-actions{display:grid;gap:9px}
+.mail-act{
+  width:100%;min-height:50px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 16px;border-radius:13px;border:1px solid var(--line);
+  background:var(--ivory);color:var(--teal);
+  font-family:inherit;font-size:.92rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background-color .18s,border-color .18s,transform .18s,color .18s;
+}
+.mail-act svg{width:18px;height:18px;flex:0 0 auto}
+.mail-act:hover{border-color:var(--teal);transform:translateY(-1px)}
+.mail-act:active{transform:none}
+.mail-act-primary{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 12px 24px -16px rgba(25,68,86,.9)}
+.mail-act-primary:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
+.mail-act-primary .ic-check{display:none}
+.mail-act-primary.is-copied{background:var(--green-deep);border-color:var(--green-deep)}
+.mail-act-primary.is-copied:hover{background:var(--green-deep);border-color:var(--green-deep)}
+.mail-act-primary.is-copied .ic-copy{display:none}
+.mail-act-primary.is-copied .ic-check{display:block}
+.mail-modal-status{
+  min-height:1.5em;margin-top:10px;
+  font-size:.8rem;font-weight:600;line-height:1.5;color:var(--green-deep);
+}
+.mail-modal-close{
+  margin-top:6px;min-height:44px;padding:8px 18px;
+  border:0;border-radius:10px;background:transparent;
+  font-family:inherit;font-size:.84rem;font-weight:600;color:var(--muted);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.mail-modal-close:hover{color:var(--teal-deep);text-decoration:underline}
+body.mail-modal-open{overflow:hidden}
+@media (max-width:380px){
+  .mail-modal-dialog{padding-inline:14px}
+  .mail-act{font-size:.86rem;padding-inline:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mail-modal-dialog{animation:none}
+  .mail-act,.mail-modal-x{transition:none}
+}
 
 /* ── Wide layout ────────────────────────────────────────────── */
 @media (min-width:640px){
@@ -1043,7 +1142,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.1l1.6 4-2 1.3a12 12 0 0 0 5.4 5.4l1.3-2 4 1.6v2.1a2.6 2.6 0 0 1-2.9 2.6A16.6 16.6 0 0 1 4 6.4 2.6 2.6 0 0 1 6.6 3.5z"/></svg>
                 전화하기
               </a>
-              <a class="btn-sub-email" href="mailto:rlash04@naver.com?subject=%5B%EC%9D%B8%EC%83%9D%EC%84%B1%EC%9E%A5%EC%84%BC%ED%84%B0%5D%20%EA%B5%90%EC%9C%A1%C2%B7%EC%BD%94%EC%B9%AD%20%EB%AC%B8%EC%9D%98" data-copy="rlash04@naver.com">
+              <a class="btn-sub-email" href="mailto:rlash04@naver.com?subject=%5B%EC%9D%B8%EC%83%9D%EC%84%B1%EC%9E%A5%EC%84%BC%ED%84%B0%5D%20%EA%B5%90%EC%9C%A1%C2%B7%EC%BD%94%EC%B9%AD%20%EB%AC%B8%EC%9D%98" data-copy="rlash04@naver.com" aria-haspopup="dialog" aria-controls="mail-modal">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="m3.8 7 8.2 6 8.2-6"/></svg>
                 메일 보내기
               </a>
@@ -1084,6 +1183,35 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   </div>
 </footer>
 
+<!-- ── 이메일 문의 모달 ───────────────────────────────────── -->
+<div class="mail-modal" id="mail-modal" hidden>
+  <div class="mail-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="mail-modal-title" aria-describedby="mail-modal-desc">
+    <button type="button" class="mail-modal-x" data-mail-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 class="mail-modal-title" id="mail-modal-title">이메일 문의</h2>
+    <p class="mail-modal-desc" id="mail-modal-desc">아래 이메일 주소로 문의 내용을 보내 주세요. 주소를 복사해 메일 앱에 붙여넣거나, 기본 메일 앱·Gmail에서 바로 작성하실 수 있습니다.</p>
+    <p class="mail-modal-address" id="mail-modal-address">rlash04@naver.com</p>
+    <div class="mail-modal-actions">
+      <button type="button" class="mail-act mail-act-primary" id="mail-copy-btn">
+        <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M5 15h-.6A2.4 2.4 0 0 1 2 12.6V5.4A2.4 2.4 0 0 1 4.4 3h7.2A2.4 2.4 0 0 1 14 5.4V6"/></svg>
+        <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+        <span>이메일 주소 복사</span>
+      </button>
+      <a class="mail-act" href="mailto:rlash04@naver.com?subject=%5B%EC%9D%B8%EC%83%9D%EC%84%B1%EC%9E%A5%EC%84%BC%ED%84%B0%5D%20%EA%B5%90%EC%9C%A1%C2%B7%EC%BD%94%EC%B9%AD%20%EB%AC%B8%EC%9D%98">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="m3.8 7 8.2 6 8.2-6"/></svg>
+        <span>기본 메일 앱 열기</span>
+      </a>
+      <a class="mail-act" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rlash04@naver.com&amp;su=%5B%EC%9D%B8%EC%83%9D%EC%84%B1%EC%9E%A5%EC%84%BC%ED%84%B0%5D%20%EA%B5%90%EC%9C%A1%C2%B7%EC%BD%94%EC%B9%AD%20%EB%AC%B8%EC%9D%98" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12v6.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V12z"/><path d="m3.6 6.4 8.4 6.1 8.4-6.1"/></svg>
+        <span>Gmail로 바로 쓰기</span>
+      </a>
+    </div>
+    <p class="mail-modal-status" id="mail-modal-status" role="status" aria-live="polite"></p>
+    <button type="button" class="mail-modal-close" data-mail-close>닫기</button>
+  </div>
+</div>
+
 <!-- ── Mobile quick bar ───────────────────────────────────── -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1113,33 +1241,56 @@ var KAKAO_URL = "https://open.kakao.com/o/sau03r1i";
   for (var j = 0; j < notes.length; j++) notes[j].style.display = "none";
 })();
 
-/* ── 메일 보내기: mailto 열기 + 이메일 주소 복사 토스트 ────── */
+/* ── 메일 보내기: 이메일 문의 모달 ─────────────────────────── */
 (function () {
   var btn = document.querySelector(".btn-sub-email");
-  var toast = document.getElementById("toast");
-  if (!btn || !toast) return;
+  var modal = document.getElementById("mail-modal");
+  if (!btn || !modal) return;
+  var copyBtn = document.getElementById("mail-copy-btn");
+  var copyLabel = copyBtn ? copyBtn.querySelector("span") : null;
+  var status = document.getElementById("mail-modal-status");
   var email = btn.getAttribute("data-copy") || "rlash04@naver.com";
-  var hideTimer = null;
+  var originalLabel = copyLabel ? copyLabel.textContent : "이메일 주소 복사";
+  var lastFocus = null;
+  var copyTimer = null;
 
-  function hide() {
-    toast.classList.remove("is-on");
-    hideTimer = null;
+  function setStatus(msg) {
+    if (status) status.textContent = msg || "";
   }
 
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add("is-on");
-    if (hideTimer) clearTimeout(hideTimer);
-    hideTimer = setTimeout(hide, 2400);
+  function resetCopy() {
+    if (copyTimer) { clearTimeout(copyTimer); copyTimer = null; }
+    if (copyBtn) copyBtn.classList.remove("is-copied");
+    if (copyLabel) copyLabel.textContent = originalLabel;
   }
 
-  function copyText(text) {
+  function openModal() {
+    lastFocus = document.activeElement;
+    resetCopy();
+    setStatus("");
+    modal.hidden = false;
+    document.body.classList.add("mail-modal-open");
+    if (copyBtn) copyBtn.focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("mail-modal-open");
+    resetCopy();
+    setStatus("");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    lastFocus = null;
+  }
+
+  /* 1) navigator.clipboard.writeText 우선, 실패하면 textarea + execCommand("copy") 폴백 */
+  function legacyCopy(text) {
     var ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
     ta.style.top = "0";
     ta.style.left = "-9999px";
+    ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.focus();
     ta.select();
@@ -1150,22 +1301,71 @@ var KAKAO_URL = "https://open.kakao.com/o/sau03r1i";
     return ok;
   }
 
-  /* mailto: 링크의 기본 동작(메일 앱 열기)은 그대로 두고, 클릭 시 주소를 복사해 둡니다.
-     미니앱처럼 mailto:가 열리지 않아도 토스트로 반응하고, 토스트 글자는 직접 선택해 복사할 수 있습니다. */
-  btn.addEventListener("click", function () {
-    if (copyText(email)) showToast("이메일(" + email + ")이 복사되었습니다");
-    else showToast("이메일 주소: " + email);
+  function onCopied(ok) {
+    if (!ok) {
+      setStatus("복사가 되지 않았습니다. 주소를 길게 눌러 직접 복사해 주세요.");
+      return;
+    }
+    if (copyBtn) copyBtn.classList.add("is-copied");
+    if (copyLabel) copyLabel.textContent = "복사되었습니다!";
+    setStatus("복사되었습니다! 메일 앱에 붙여넣어 사용해 주세요.");
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () {
+      copyTimer = null;
+      if (copyBtn) copyBtn.classList.remove("is-copied");
+      if (copyLabel) copyLabel.textContent = originalLabel;
+    }, 2600);
+  }
+
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    openModal();
   });
 
-  /* 토스트 글자를 길게 눌러 직접 복사하는 동안에는 사라지지 않게 합니다. */
-  toast.addEventListener("pointerdown", function () {
-    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
-  });
-  function resumeHide() {
-    if (toast.classList.contains("is-on")) hideTimer = setTimeout(hide, 3000);
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          navigator.clipboard.writeText(email).then(
+            function () { onCopied(true); },
+            function () { onCopied(legacyCopy(email)); }
+          );
+        } catch (e) {
+          onCopied(legacyCopy(email));
+        }
+      } else {
+        onCopied(legacyCopy(email));
+      }
+    });
   }
-  toast.addEventListener("pointerup", resumeHide);
-  toast.addEventListener("pointercancel", resumeHide);
+
+  /* 배경 클릭 · × · 닫기 버튼으로 닫기 */
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) { closeModal(); return; }
+    if (e.target.closest && e.target.closest("[data-mail-close]")) closeModal();
+  });
+
+  /* Escape로 닫기 + Tab 포커스 가두기 */
+  document.addEventListener("keydown", function (e) {
+    if (modal.hidden) return;
+    if (e.key === "Escape" || e.key === "Esc") {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab") {
+      var items = Array.prototype.filter.call(
+        modal.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])'),
+        function (el) { return el.offsetParent !== null; }
+      );
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      var active = document.activeElement;
+      if (!modal.contains(active)) { e.preventDefault(); first.focus(); return; }
+      if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 })();
 
 /* ── 프로그램 탭 ─────────────────────────────────────────── */
